@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Trepiq — 감정 없는 데이터로 트렌드를 먼저 읽다. YouTube·Naver 통합 트렌드 분석 iOS 앱.">
+<meta property="og:title" content="Trepiq — 트렌드 판단 엔진">
+<meta property="og:description" content="감정 없는 데이터로 트렌드를 먼저 읽다">
+<meta property="og:type" content="website">
+<title>Trepiq — 트렌드 판단 엔진</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#060912;
+  --surface:#0D1221;
+  --surface2:#131929;
+  --blue:#2563EB;
+  --blue-glow:#3B82F6;
+  --blue-light:#60A5FA;
+  --text:#F0F4FF;
+  --text-sub:rgba(240,244,255,0.6);
+  --text-muted:rgba(240,244,255,0.35);
+  --border:rgba(255,255,255,0.07);
+  --border-blue:rgba(37,99,235,0.3);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ── 배경 효과 ── */
+.bg-gradient{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 80% 10%,rgba(37,99,235,0.12) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 30% at 10% 80%,rgba(59,130,246,0.08) 0%,transparent 60%);
+}
+.grid-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 0%,transparent 100%);
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:20px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:0.5px solid transparent;
+  transition:all 0.3s;
+  backdrop-filter:blur(0px);
+}
+nav.scrolled{
+  border-bottom-color:var(--border);
+  background:rgba(6,9,18,0.8);
+  backdrop-filter:blur(20px);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-size:22px;font-weight:800;
+  letter-spacing:-0.5px;color:var(--text);
+  text-decoration:none;
+}
+.nav-logo span{color:var(--blue-glow)}
+.nav-badge{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--text-muted);
+  border:0.5px solid var(--border);
+  padding:5px 14px;border-radius:20px;
+  background:rgba(255,255,255,0.03);
+}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:120px 24px 80px;
+}
+.hero-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--blue-light);
+  letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:28px;
+  display:inline-flex;align-items:center;gap:10px;
+  opacity:0;animation:fadeUp 0.8s 0.2s forwards;
+}
+.hero-tag::before,.hero-tag::after{
+  content:'';width:24px;height:1px;background:var(--blue-light);opacity:0.5;
+}
+.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(42px,8vw,88px);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-3px;
+  margin-bottom:28px;
+  opacity:0;animation:fadeUp 0.8s 0.4s forwards;
+}
+.hero-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,#60A5FA 0%,#2563EB 60%,#818CF8 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:17px;color:var(--text-sub);
+  max-width:540px;line-height:1.8;
+  margin-bottom:48px;
+  opacity:0;animation:fadeUp 0.8s 0.6s forwards;
+}
+.hero-cta{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeUp 0.8s 0.8s forwards;
+}
+.btn-primary{
+  background:var(--blue);color:white;
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:700;
+  padding:14px 32px;border-radius:12px;
+  text-decoration:none;letter-spacing:0.3px;
+  transition:all 0.2s;border:none;cursor:pointer;
+  box-shadow:0 0 32px rgba(37,99,235,0.25);
+}
+.btn-primary:hover{background:#1D4ED8;transform:translateY(-1px);box-shadow:0 0 48px rgba(37,99,235,0.4)}
+.btn-secondary{
+  color:var(--text-sub);font-size:14px;font-weight:500;
+  text-decoration:none;display:flex;align-items:center;gap:6px;
+  transition:color 0.2s;
+}
+.btn-secondary:hover{color:var(--text)}
+.hero-scroll{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:fadeUp 0.8s 1.2s forwards;
+}
+.hero-scroll-line{
+  width:1px;height:48px;
+  background:linear-gradient(to bottom,transparent,var(--border));
+  animation:scrollLine 2s infinite;
+}
+@keyframes scrollLine{
+  0%{height:0;opacity:0}50%{height:48px;opacity:1}100%{height:48px;opacity:0}
+}
+
+/* ── MANIFESTO ── */
+.manifesto{
+  position:relative;z-index:1;
+  padding:100px 48px;
+  max-width:900px;margin:0 auto;
+  text-align:center;
+}
+.manifesto-quote{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(22px,4vw,38px);
+  font-weight:700;line-height:1.4;
+  letter-spacing:-1px;
+  color:var(--text-sub);
+}
+.manifesto-quote strong{
+  color:var(--text);font-weight:800;
+}
+.manifesto-quote strike{
+  text-decoration:line-through;
+  text-decoration-color:rgba(239,68,68,0.5);
+  text-decoration-thickness:2px;
+  color:rgba(240,244,255,0.3);
+}
+.manifesto-quote em{
+  font-style:normal;color:var(--blue-light);font-weight:800;
+}
+
+/* ── SECTION 공통 ── */
+section{
+  position:relative;z-index:1;
+  padding:80px 48px;
+  max-width:1100px;margin:0 auto;
+}
+.section-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--blue-light);
+  letter-spacing:2.5px;text-transform:uppercase;
+  margin-bottom:14px;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.section-label::before{content:'';width:20px;height:1px;background:var(--blue-light);opacity:0.5}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(28px,4vw,42px);
+  font-weight:800;letter-spacing:-1.5px;
+  line-height:1.2;margin-bottom:48px;
+}
+.full-border{
+  border-top:0.5px solid var(--border);
+}
+
+/* ── 데이터 소스 ── */
+.sources-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  margin-bottom:32px;
+}
+@media(max-width:640px){.sources-grid{grid-template-columns:1fr}}
+.source-card{
+  background:var(--surface);
+  border:0.5px solid var(--border);
+  border-radius:16px;padding:28px 24px;
+  transition:all 0.2s;
+}
+.source-card:hover{border-color:var(--border-blue);transform:translateY(-2px)}
+.source-icon{font-size:28px;margin-bottom:14px;display:block}
+.source-name{
+  font-family:'Syne',sans-serif;
+  font-size:16px;font-weight:700;margin-bottom:6px;
+}
+.source-role{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--blue-light);letter-spacing:1px;margin-bottom:10px;
+}
+.source-desc{font-size:13px;color:var(--text-sub);line-height:1.7}
+
+/* ── Trend Score 데모 ── */
+.score-demo{
+  background:var(--surface);
+  border:0.5px solid var(--border);
+  border-radius:20px;padding:40px;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  align-items:center;
+}
+@media(max-width:768px){.score-demo{grid-template-columns:1fr}}
+.score-left{}
+.score-num-row{display:flex;align-items:baseline;gap:8px;margin-bottom:16px}
+.score-num{
+  font-family:'Syne',sans-serif;
+  font-size:72px;font-weight:800;letter-spacing:-4px;
+  color:var(--blue-glow);line-height:1;
+}
+.score-num-unit{font-size:18px;color:var(--text-muted)}
+.score-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--blue-light);letter-spacing:1.5px;
+  margin-bottom:24px;
+}
+.score-bar-track{
+  height:4px;background:rgba(255,255,255,0.08);
+  border-radius:2px;overflow:hidden;margin-bottom:24px;
+}
+.score-bar-fill{
+  height:100%;width:70%;
+  background:linear-gradient(90deg,#3B82F6,#2563EB);
+  border-radius:2px;
+  animation:barFill 1.5s 0.5s both;
+}
+@keyframes barFill{from{width:0}to{width:70%}}
+.score-formula{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;color:var(--text-sub);
+  background:rgba(255,255,255,0.04);
+  border:0.5px solid var(--border);
+  border-radius:10px;padding:14px 16px;
+  line-height:1.8;
+}
+.score-formula span{color:var(--blue-light)}
+.score-right{}
+.phases{display:flex;flex-direction:column;gap:8px}
+.phase-row{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;border-radius:10px;
+  border:0.5px solid var(--border);
+  background:rgba(255,255,255,0.02);
+  transition:all 0.2s;
+}
+.phase-row.active{
+  border-color:var(--border-blue);
+  background:rgba(37,99,235,0.08);
+}
+.phase-emoji{font-size:18px;width:24px;text-align:center}
+.phase-info{flex:1}
+.phase-ko{font-size:13px;font-weight:700;color:var(--text)}
+.phase-en{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--text-muted);letter-spacing:0.5px;
+}
+.phase-score{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--text-muted);
+}
+
+/* ── 특징 그리드 ── */
+.features-bento{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:auto;
+  gap:14px;
+}
+.feat{
+  background:var(--surface);
+  border:0.5px solid var(--border);
+  border-radius:16px;padding:28px 24px;
+  transition:all 0.2s;
+}
+.feat:hover{border-color:var(--border-blue);transform:translateY(-1px)}
+.feat.span-4{grid-column:span 4}
+.feat.span-3{grid-column:span 3}
+.feat.span-2{grid-column:span 2}
+.feat.span-6{grid-column:span 6}
+.feat.dark{background:#0A0F1F}
+@media(max-width:768px){
+  .feat,.feat.span-4,.feat.span-3,.feat.span-2,.feat.span-6{grid-column:span 6}
+}
+.feat-icon{font-size:24px;margin-bottom:14px;display:block}
+.feat-title{
+  font-family:'Syne',sans-serif;
+  font-size:17px;font-weight:700;letter-spacing:-0.5px;
+  margin-bottom:8px;
+}
+.feat-desc{font-size:13px;color:var(--text-sub);line-height:1.75}
+
+/* ── API 리스트 ── */
+.api-list{display:flex;flex-direction:column;gap:10px}
+.api-row{
+  background:var(--surface);
+  border:0.5px solid var(--border);
+  border-radius:10px;padding:14px 20px;
+  display:flex;align-items:center;gap:16px;
+  font-family:'JetBrains Mono',monospace;
+  transition:border-color 0.2s;
+}
+.api-row:hover{border-color:var(--border-blue)}
+.api-method{
+  font-size:10px;font-weight:700;color:white;
+  background:#059669;padding:3px 8px;border-radius:5px;
+  letter-spacing:0.5px;flex-shrink:0;
+}
+.api-path{font-size:12px;color:var(--text);font-weight:600;flex-shrink:0}
+.api-desc{
+  font-size:11px;color:var(--text-sub);
+  font-family:'Noto Sans KR',sans-serif;font-weight:400;
+}
+
+/* ── 스택 ── */
+.stack-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+@media(max-width:640px){.stack-grid{grid-template-columns:1fr}}
+.stack-row{
+  background:var(--surface);
+  border:0.5px solid var(--border);
+  border-radius:10px;padding:14px 18px;
+  display:flex;align-items:center;gap:12px;
+  transition:border-color 0.2s;
+}
+.stack-row:hover{border-color:var(--border-blue)}
+.stack-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.stack-name{font-size:13px;font-weight:700;color:var(--text)}
+.stack-role{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--text-muted);
+  margin-left:auto;
+}
+
+/* ── FOOTER ── */
+footer{
+  position:relative;z-index:1;
+  border-top:0.5px solid var(--border);
+  padding:48px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:24px;
+}
+.footer-logo{
+  font-family:'Syne',sans-serif;
+  font-size:20px;font-weight:800;letter-spacing:-0.5px;
+  text-decoration:none;color:var(--text);
+}
+.footer-logo span{color:var(--blue-glow)}
+.footer-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--text-muted);
+  text-align:right;line-height:1.8;
+}
+
+/* ── 애니메이션 ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{
+  opacity:0;transform:translateY(24px);
+  transition:opacity 0.7s,transform 0.7s;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── 구분선 장식 ── */
+.deco-line{
+  position:relative;z-index:1;
+  height:0.5px;background:var(--border);
+  max-width:1100px;margin:0 auto;
+}
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">trep<span>iq</span></a>
+  <div class="nav-badge">iOS · Coming Soon</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Trend Intelligence Platform</div>
+  <h1 class="hero-title">
+    감정 없는 데이터로<br>트렌드를 <em>먼저</em> 읽다
+  </h1>
+  <p class="hero-sub">
+    YouTube · Naver · DataLab 통합 분석.<br>
+    여론과 감정을 걷어낸 행동 데이터로<br>
+    지금 진짜 뜨는 것을 0~100점으로 알려드립니다.
+  </p>
+  <div class="hero-cta">
+    <a href="#features" class="btn-primary">기능 살펴보기</a>
+    <a href="#contact" class="btn-secondary">출시 알림 받기 →</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<div class="full-border"></div>
+<div class="manifesto reveal">
+  <p class="manifesto-quote">
+    트렌드를 보려고 <strike>커뮤니티에 들어가면</strike><br>
+    분노·환호·공포가 먼저 들어옵니다.<br><br>
+    <strong>Trepiq은 <em>감정 없이 숫자만</em> 봅니다.</strong>
+  </p>
+</div>
+
+<!-- 데이터 소스 -->
+<div class="full-border"></div>
+<section id="data" class="reveal">
+  <div class="section-label">Data Sources</div>
+  <h2 class="section-title">3개 플랫폼,<br>하나의 트렌드 지수</h2>
+  <div class="sources-grid">
+    <div class="source-card">
+      <span class="source-icon">📺</span>
+      <div class="source-name">YouTube Data API</div>
+      <div class="source-role">Video Volume · Trending</div>
+      <p class="source-desc">카테고리별 인기 영상 수집. 실시간 조회수·좋아요 기반 트렌드 강도 측정.</p>
+    </div>
+    <div class="source-card">
+      <span class="source-icon">🟢</span>
+      <div class="source-name">Naver 검색 API</div>
+      <div class="source-role">News Count · Headlines</div>
+      <p class="source-desc">국내 뉴스 기사 수·헤드라인 수집. 현재 어떤 이슈가 언론에서 터지는지 파악.</p>
+    </div>
+    <div class="source-card">
+      <span class="source-icon">📊</span>
+      <div class="source-name">Naver DataLab</div>
+      <div class="source-role">90-day 검색 트렌드</div>
+      <p class="source-desc">어제 대비 오늘 검색량 증가율 계산. 단순 변화율이 아닌 절대 볼륨도 함께 반영.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Trend Score -->
+<div class="full-border"></div>
+<section id="algorithm" class="reveal">
+  <div class="section-label">Algorithm</div>
+  <h2 class="section-title">Trend Score —<br>0~100점 단일 지표</h2>
+  <div class="score-demo">
+    <div class="score-left">
+      <div class="score-num-row">
+        <div class="score-num">70</div>
+        <div class="score-num-unit">/100</div>
+      </div>
+      <div class="score-label">TREND SCORE · RISING</div>
+      <div class="score-bar-track">
+        <div class="score-bar-fill"></div>
+      </div>
+      <div class="score-formula">
+Score = <span>속도</span> × 0.5<br>
+      + <span>영향력</span> × 0.3<br>
+      + <span>현재성</span> × 0.2<br><br>
+<span>// 절대 볼륨 기반 노이즈 차단</span><br>
+volume = log10(total + 1) / log10(max + 1)
+      </div>
+    </div>
+    <div class="score-right">
+      <div class="phases">
+        <div class="phase-row">
+          <div class="phase-emoji">🌿</div>
+          <div class="phase-info">
+            <div class="phase-ko">잔물결</div>
+            <div class="phase-en">Seed · 0~20</div>
+          </div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-emoji">📡</div>
+          <div class="phase-info">
+            <div class="phase-ko">파문</div>
+            <div class="phase-en">Signal · 20~40</div>
+          </div>
+        </div>
+        <div class="phase-row active">
+          <div class="phase-emoji">🌊</div>
+          <div class="phase-info">
+            <div class="phase-ko">물결</div>
+            <div class="phase-en">Rise · 40~60</div>
+          </div>
+          <div class="phase-score">← 현재</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-emoji">🔥</div>
+          <div class="phase-info">
+            <div class="phase-ko">파도</div>
+            <div class="phase-en">Surge · 60~80</div>
+          </div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-emoji">👑</div>
+          <div class="phase-info">
+            <div class="phase-ko">해일</div>
+            <div class="phase-en">Peak · 80~95</div>
+          </div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-emoji">🌫️</div>
+          <div class="phase-info">
+            <div class="phase-ko">잔류</div>
+            <div class="phase-en">Fade · 95~100</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 기능 -->
+<div class="full-border"></div>
+<section id="features" class="reveal">
+  <div class="section-label">Features</div>
+  <h2 class="section-title">데이터를 넘어<br>해석을 제공합니다</h2>
+  <div class="features-bento">
+
+    <div class="feat span-4 dark">
+      <span class="feat-icon">☀️</span>
+      <div class="feat-title">굿모닝 브리핑</div>
+      <p class="feat-desc">매일 아침 스크립트에 저장한 키워드들의 변화를 2~3문장으로 요약. 출근길 30초로 오늘의 트렌드 파악. Claude AI 기반 자연어 요약 제공 (예정).</p>
+    </div>
+
+    <div class="feat span-2">
+      <span class="feat-icon">📋</span>
+      <div class="feat-title">스크립트 시스템</div>
+      <p class="feat-desc">관심 키워드를 묶음으로 저장. 종목·프로젝트·인물별 트렌드를 한 번에 추적.</p>
+    </div>
+
+    <div class="feat span-3">
+      <span class="feat-icon">🔍</span>
+      <div class="feat-title">키워드 버블 맵</div>
+      <p class="feat-desc">검색 키워드와 연관된 키워드들을 크기로 가중치 표현한 버블 시각화. 탭하면 즉시 이동.</p>
+    </div>
+
+    <div class="feat span-3">
+      <span class="feat-icon">📌</span>
+      <div class="feat-title">지금 이슈 요약</div>
+      <p class="feat-desc">Naver 뉴스 상위 헤드라인을 1·2·3 이슈 카드로 자동 정리. 왜 지금 이 키워드가 뜨는지 즉시 파악.</p>
+    </div>
+
+    <div class="feat span-2">
+      <span class="feat-icon">✓</span>
+      <div class="feat-title">읽음 표시</div>
+      <p class="feat-desc">이미 본 기사는 회색으로. 새 콘텐츠는 뱃지로. 정보 누락 없이 따라잡기.</p>
+    </div>
+
+    <div class="feat span-2">
+      <span class="feat-icon">🗳️</span>
+      <div class="feat-title">정치 카테고리 분리</div>
+      <p class="feat-desc">자극적 콘텐츠가 많은 정치는 전체 TOP 20에서 제외. 원할 때만 별도 탭에서 확인.</p>
+    </div>
+
+    <div class="feat span-2">
+      <span class="feat-icon">⚡</span>
+      <div class="feat-title">실시간 발견</div>
+      <p class="feat-desc">YouTube 카테고리별 인기 영상에서 키워드를 동적 추출. 고정 키워드 풀 밖의 트렌드도 자동 포착.</p>
+    </div>
+
+    <div class="feat span-6">
+      <span class="feat-icon">🔇</span>
+      <div class="feat-title">감정 없는 정보 — Trepiq의 핵심 철학</div>
+      <p class="feat-desc">커뮤니티·SNS의 댓글·반응·여론을 의도적으로 배제합니다. 검색량·조회수·언급량 같은 행동 데이터만 집계해 "지금 어느 단계인지"를 0~100점으로 정량화합니다. 감정을 거른 데이터, 판단은 사용자 몫.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- 기술 스택 -->
+<div class="full-border"></div>
+<section id="tech" class="reveal">
+  <div class="section-label">Technology</div>
+  <h2 class="section-title">기술 스택</h2>
+  <div class="stack-grid">
+    <div class="stack-row">
+      <div class="stack-dot" style="background:#61DAFB"></div>
+      <div class="stack-name">React Native · Expo</div>
+      <div class="stack-role">iOS Client</div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-dot" style="background:#3178C6"></div>
+      <div class="stack-name">TypeScript</div>
+      <div class="stack-role">App + Server</div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-dot" style="background:#68A063"></div>
+      <div class="stack-name">Node.js · Express</div>
+      <div class="stack-role">Backend API</div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-dot" style="background:#FF6B35"></div>
+      <div class="stack-name">Railway</div>
+      <div class="stack-role">Server Deploy</div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-dot" style="background:#FFCA28"></div>
+      <div class="stack-name">Firebase Auth</div>
+      <div class="stack-role">Authentication</div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-dot" style="background:#CC9966"></div>
+      <div class="stack-name">Claude AI</div>
+      <div class="stack-role">요약 엔진 (예정)</div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-dot" style="background:#FF0000"></div>
+      <div class="stack-name">YouTube Data API v3</div>
+      <div class="stack-role">Video Trends</div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-dot" style="background:#03C75A"></div>
+      <div class="stack-name">Naver API · DataLab</div>
+      <div class="stack-role">News · Search</div>
+    </div>
+  </div>
+</section>
+
+<!-- API -->
+<div class="full-border"></div>
+<section id="api" class="reveal">
+  <div class="section-label">API Endpoints</div>
+  <h2 class="section-title">서버 API</h2>
+  <div class="api-list">
+    <div class="api-row">
+      <div class="api-method">GET</div>
+      <div class="api-path">/api/trending</div>
+      <div class="api-desc">카테고리 × 기간별 TOP 20 피드 (YouTube mostPopular + 시드 키워드 인터리브)</div>
+    </div>
+    <div class="api-row">
+      <div class="api-method">GET</div>
+      <div class="api-path">/api/search</div>
+      <div class="api-desc">키워드 종합 분석 — Trend Score · 파도 단계 · 이슈 요약 · 연관 키워드</div>
+    </div>
+    <div class="api-row">
+      <div class="api-method">GET</div>
+      <div class="api-path">/api/related</div>
+      <div class="api-desc">연관 키워드 최대 10개 — HTML 엔티티·노이즈 필터링 적용</div>
+    </div>
+    <div class="api-row">
+      <div class="api-method">GET</div>
+      <div class="api-path">/health</div>
+      <div class="api-desc">서버 헬스체크 · 환경 정보</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="full-border"></div>
+<section id="contact" class="reveal" style="text-align:center;padding:100px 48px">
+  <div class="section-label" style="justify-content:center">Coming Soon</div>
+  <h2 class="section-title" style="margin-bottom:16px">
+    트렌드를 먼저<br>읽는 사람이 되세요
+  </h2>
+  <p style="font-size:15px;color:var(--text-sub);margin-bottom:40px;line-height:1.8">
+    Trepiq은 곧 iOS App Store에서 만날 수 있습니다.<br>
+    출시 소식이 궁금하다면 연락 주세요.
+  </p>
+  <a href="mailto:hello@trepiq.app" class="btn-primary" style="display:inline-block">
+    출시 알림 신청 →
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">trep<span>iq</span></a>
+  <div class="footer-meta">
+    Trend Intelligence Platform · iOS<br>
+    © 2026 Trepiq · Seoul, South Korea
+  </div>
+</footer>
+
+<script>
+// NAV 스크롤
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Reveal 애니메이션
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// 부드러운 스크롤
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
