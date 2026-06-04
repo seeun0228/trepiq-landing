@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Trepiq — 관심사의 항해를 기록하는 로그북. 매일 뜨는 트렌드에서 정박하면, 당신만의 관심사 지도가 만들어집니다.">
-<meta property="og:title" content="Trepiq — 관심사의 항해를 기록하는 로그북">
-<meta property="og:description" content="관심사는 변합니다. 하지만 우리는 기억하지 못합니다. Trepiq는 당신이 어떤 흐름을 따라왔는지 기록합니다.">
+<meta name="description" content="Trepiq — 관심사 기반 Discovery Engine. 검색은 이미 아는 것을 찾고, Trepiq은 아직 모르는 것을 발견합니다. 세상이 주목하기 전에, 당신의 관심사에서 먼저.">
+<meta property="og:title" content="Trepiq — 관심사 기반 Discovery Engine">
+<meta property="og:description" content="검색은 아는 것을 찾고, Trepiq은 모르는 것을 발견합니다. 급상승 신호를 가장 먼저 포착하는 Discovery Engine.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="logo.png">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
-<title>Trepiq — 관심사의 항해를 기록하는 로그북</title>
+<title>Trepiq — 관심사 기반 Discovery Engine</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -19,6 +19,7 @@
   --blue:#2563EB;--blue-glow:#3B82F6;--blue-light:#60A5FA;
   --text:#F0F4FF;--text-sub:rgba(240,244,255,0.6);--text-muted:rgba(240,244,255,0.35);
   --border:rgba(255,255,255,0.07);--border-blue:rgba(37,99,235,0.3);
+  --surge:#F97316;--surge-light:#FB923C;
 }
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;}
@@ -39,19 +40,34 @@ nav.scrolled{border-bottom-color:var(--border);background:rgba(6,9,18,0.8);backd
 .nav-badge{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);border:0.5px solid var(--border);padding:5px 14px;border-radius:20px;background:rgba(255,255,255,0.03);}
 
 /* HERO */
-.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;}
-.hero-logo{width:80px;height:80px;border-radius:20px;margin-bottom:32px;box-shadow:0 12px 40px rgba(37,99,235,0.3);opacity:0;animation:fadeUp 0.8s 0.1s forwards;}
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 70px;}
+.hero-logo{width:72px;height:72px;border-radius:18px;margin-bottom:28px;box-shadow:0 12px 40px rgba(37,99,235,0.3);opacity:0;animation:fadeUp 0.8s 0.1s forwards;}
 .hero-tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue-light);letter-spacing:3px;text-transform:uppercase;margin-bottom:24px;display:inline-flex;align-items:center;gap:10px;opacity:0;animation:fadeUp 0.8s 0.2s forwards;}
 .hero-tag::before,.hero-tag::after{content:'';width:24px;height:1px;background:var(--blue-light);opacity:0.5;}
-.hero-title{font-family:'Syne',sans-serif;font-size:clamp(36px,6.5vw,76px);font-weight:800;line-height:1.1;letter-spacing:-2.5px;margin-bottom:28px;opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(32px,5.6vw,66px);font-weight:800;line-height:1.12;letter-spacing:-2px;margin-bottom:26px;opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
 .hero-title em{font-style:normal;background:linear-gradient(135deg,#60A5FA 0%,#2563EB 60%,#818CF8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.hero-sub{font-size:16px;color:var(--text-sub);max-width:540px;line-height:1.9;margin-bottom:48px;opacity:0;animation:fadeUp 0.8s 0.6s forwards;}
-.hero-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 0.8s 0.8s forwards;}
+.hero-sub{font-size:16px;color:var(--text-sub);max-width:560px;line-height:1.9;margin-bottom:14px;opacity:0;animation:fadeUp 0.8s 0.6s forwards;}
+.hero-sub-en{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);letter-spacing:0.5px;margin-bottom:42px;opacity:0;animation:fadeUp 0.8s 0.7s forwards;}
+.hero-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 0.8s 0.8s forwards;margin-bottom:64px;}
 .btn-primary{background:var(--blue);color:white;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;padding:14px 32px;border-radius:12px;text-decoration:none;letter-spacing:0.3px;transition:all 0.2s;border:none;cursor:pointer;box-shadow:0 0 32px rgba(37,99,235,0.25);}
 .btn-primary:hover{background:#1D4ED8;transform:translateY(-1px);box-shadow:0 0 48px rgba(37,99,235,0.4)}
 .btn-primary.disabled{background:var(--surface2);color:var(--text-muted);box-shadow:none;cursor:default;border:0.5px solid var(--border);}
 .btn-primary.disabled:hover{transform:none;background:var(--surface2);}
-.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);opacity:0;animation:fadeUp 0.8s 1.2s forwards;}
+
+/* SURGE DEMO (hero 하단) */
+.surge-demo{width:100%;max-width:440px;opacity:0;animation:fadeUp 0.9s 1s forwards;}
+.surge-demo-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:0 4px;}
+.surge-demo-title{font-size:13px;font-weight:700;color:var(--surge-light);display:flex;align-items:center;gap:7px;}
+.surge-demo-note{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-muted);letter-spacing:0.5px;}
+.surge-card{display:flex;align-items:center;gap:14px;background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:10px;text-align:left;transition:all 0.2s;}
+.surge-card:hover{border-color:rgba(249,115,22,0.3);transform:translateX(2px)}
+.surge-rank{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--text-muted);width:14px;}
+.surge-body{flex:1;min-width:0;}
+.surge-kw{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.surge-reason{font-size:11px;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.surge-pct{font-size:14px;font-weight:800;color:var(--surge);font-family:'JetBrains Mono',monospace;}
+
+.hero-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);opacity:0;animation:fadeUp 0.8s 1.4s forwards;}
 .hero-scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,transparent,var(--border));animation:scrollLine 2s infinite;}
 @keyframes scrollLine{0%{height:0;opacity:0}50%{height:48px;opacity:1}100%{height:48px;opacity:0}}
 
@@ -73,26 +89,67 @@ nav.scrolled{border-bottom-color:var(--border);background:rgba(6,9,18,0.8);backd
 
 .full-border{border-top:0.5px solid var(--border);max-width:1000px;margin:0 auto;}
 
-/* 등급 항해 */
-.journey-section{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:90px 48px;text-align:center;}
-.journey-step-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;display:inline-flex;align-items:center;gap:8px;}
-.journey-step-label::before{content:'';width:20px;height:1px;background:var(--blue-light);opacity:0.5}
-.journey-title{font-family:'Syne',sans-serif;font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-1.2px;line-height:1.25;margin-bottom:40px;}
-.journey{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;}
-.journey-card{flex:1;min-width:108px;background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:20px 14px;transition:all 0.2s;}
-.journey-card:hover{border-color:var(--border-blue);transform:translateY(-3px)}
-.journey-emoji{font-size:28px;margin-bottom:8px;display:block}
-.journey-lv{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--blue-light);letter-spacing:1px;margin-bottom:4px;}
-.journey-name{font-size:12px;font-weight:700;color:var(--text);line-height:1.4}
-.journey-note{font-size:12px;color:var(--text-muted);margin-top:24px;line-height:1.7}
+/* 검색 vs Discovery 흐름 비교 */
+.vs{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:90px 48px;text-align:center;}
+.vs-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:inline-flex;align-items:center;gap:8px;justify-content:center;}
+.vs-label::before{content:'';width:20px;height:1px;background:var(--blue-light);opacity:0.5}
+.vs-title{font-family:'Syne',sans-serif;font-size:clamp(26px,3.6vw,40px);font-weight:800;letter-spacing:-1.2px;line-height:1.2;margin-bottom:48px;}
+.vs-title em{font-style:normal;color:var(--blue-light);}
+.vs-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left;}
+@media(max-width:720px){.vs-row{grid-template-columns:1fr}}
+.vs-col{background:var(--surface);border:0.5px solid var(--border);border-radius:18px;padding:32px 28px;}
+.vs-col.trepiq{border-color:var(--border-blue);background:rgba(37,99,235,0.05);}
+.vs-col-tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;color:var(--text-muted);}
+.vs-col.trepiq .vs-col-tag{color:var(--blue-light);}
+.vs-flow{display:flex;flex-direction:column;gap:8px;}
+.vs-node{font-size:13px;color:var(--text-sub);padding:11px 16px;background:rgba(255,255,255,0.03);border-radius:10px;border:0.5px solid var(--border);}
+.vs-col.trepiq .vs-node{color:var(--text);}
+.vs-col.trepiq .vs-node.hl{background:rgba(37,99,235,0.12);border-color:var(--border-blue);color:var(--blue-light);font-weight:700;}
+.vs-arrow{text-align:center;color:var(--text-muted);font-size:11px;line-height:1;}
+.vs-msg{margin-top:40px;font-family:'Syne',sans-serif;font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:-0.5px;}
+.vs-msg em{font-style:normal;color:var(--blue-light);}
 
-/* 트렌드 입구 (보조) */
+/* ENGINE 그리드 */
+.engine{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:90px 48px;}
+.engine-head{text-align:center;margin-bottom:48px;}
+.engine-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:720px){.engine-grid{grid-template-columns:1fr}}
+.engine-card{background:var(--surface);border:0.5px solid var(--border);border-radius:16px;padding:28px 26px;transition:all 0.2s;position:relative;}
+.engine-card:hover{border-color:var(--border-blue);transform:translateY(-2px)}
+.engine-icon{font-size:26px;margin-bottom:14px;display:block}
+.engine-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.engine-desc{font-size:13px;color:var(--text-sub);line-height:1.8}
+
+/* 사용 흐름 스텝 */
+.flow{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:90px 48px;}
+.flow-head{text-align:center;margin-bottom:48px;}
+.flow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:720px){.flow-steps{grid-template-columns:1fr 1fr}}
+.flow-card{background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:24px 18px;text-align:center;transition:all 0.2s;}
+.flow-card:hover{border-color:var(--border-blue);transform:translateY(-2px)}
+.flow-num{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--blue-light);margin-bottom:10px;}
+.flow-name{font-size:13px;font-weight:700;color:var(--text);line-height:1.5;margin-bottom:6px;}
+.flow-d{font-size:11px;color:var(--text-muted);line-height:1.6;}
+.flow-note{text-align:center;font-size:12px;color:var(--text-muted);margin-top:28px;line-height:1.7;}
+
+/* 정보 과잉 (왜 지금) */
+.why{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:90px 48px;text-align:center;}
+.why-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:44px;}
+@media(max-width:600px){.why-stats{grid-template-columns:1fr}}
+.why-stat{background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:26px 20px;}
+.why-num{font-family:'Syne',sans-serif;font-size:clamp(24px,4vw,34px);font-weight:800;color:var(--text);letter-spacing:-1px;margin-bottom:6px;}
+.why-cap{font-size:12px;color:var(--text-sub);}
+.why-msg{font-family:'Syne',sans-serif;font-size:clamp(22px,3.2vw,32px);font-weight:800;letter-spacing:-1px;line-height:1.35;}
+.why-msg em{font-style:normal;color:var(--blue-light);}
+.why-sub{font-size:15px;color:var(--text-sub);margin-top:18px;line-height:1.8;}
+
+/* 보조 — 깊은 기록 */
 .entry{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:90px 48px;}
 .entry-head{text-align:center;margin-bottom:48px;}
 .entry-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:inline-flex;align-items:center;gap:8px;}
 .entry-label::before{content:'';width:20px;height:1px;background:var(--blue-light);opacity:0.5}
 .entry-title{font-family:'Syne',sans-serif;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-1px;line-height:1.3;margin-bottom:12px;}
-.entry-sub{font-size:14px;color:var(--text-sub);max-width:520px;margin:0 auto;line-height:1.8;}
+.entry-sub{font-size:14px;color:var(--text-sub);max-width:540px;margin:0 auto;line-height:1.8;}
 .entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 @media(max-width:720px){.entry-grid{grid-template-columns:1fr}}
 .entry-card{background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:24px 22px;transition:all 0.2s;}
@@ -101,6 +158,25 @@ nav.scrolled{border-bottom-color:var(--border);background:rgba(6,9,18,0.8);backd
 .entry-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:6px;}
 .entry-desc{font-size:13px;color:var(--text-sub);line-height:1.7}
 .entry-note{text-align:center;font-size:12px;color:var(--text-muted);margin-top:28px;line-height:1.7;}
+
+/* 등급 (하향 압축) */
+.journey-section{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:90px 48px;text-align:center;}
+.journey-step-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;display:inline-flex;align-items:center;gap:8px;}
+.journey-step-label::before{content:'';width:20px;height:1px;background:var(--blue-light);opacity:0.5}
+.journey-title{font-family:'Syne',sans-serif;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-1.2px;line-height:1.25;margin-bottom:40px;}
+.journey{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;}
+.journey-card{flex:1;min-width:96px;background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:18px 12px;transition:all 0.2s;}
+.journey-card:hover{border-color:var(--border-blue);transform:translateY(-3px)}
+.journey-emoji{font-size:24px;margin-bottom:8px;display:block}
+.journey-lv{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--blue-light);letter-spacing:1px;margin-bottom:4px;}
+.journey-name{font-size:11px;font-weight:700;color:var(--text);line-height:1.4}
+.journey-note{font-size:12px;color:var(--text-muted);margin-top:24px;line-height:1.7}
+
+/* 철학 (social proof 대체) */
+.philo{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:90px 48px;text-align:center;}
+.philo-tags{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px;}
+.philo-tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-sub);border:0.5px solid var(--border);border-radius:20px;padding:9px 18px;background:rgba(255,255,255,0.02);}
+.philo-tag span{color:var(--blue-light);}
 
 /* 수익 구조 */
 .pricing{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:80px 48px;}
@@ -115,7 +191,14 @@ nav.scrolled{border-bottom-color:var(--border);background:rgba(6,9,18,0.8);backd
 .price-desc{font-size:13px;color:var(--text-sub);line-height:1.8}
 
 /* soon 라벨 */
-.soon{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-muted);border:0.5px solid var(--border);border-radius:6px;padding:2px 7px;margin-left:6px;letter-spacing:0.5px;vertical-align:middle;}
+.soon{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-muted);border:0.5px solid var(--border);border-radius:6px;padding:2px 7px;letter-spacing:0.5px;vertical-align:middle;}
+
+/* 최종 선언 */
+.declare{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:100px 48px;text-align:center;}
+.declare-not{font-size:16px;color:var(--text-muted);line-height:2.2;margin-bottom:20px;}
+.declare-not s{opacity:0.5;}
+.declare-is{font-family:'Syne',sans-serif;font-size:clamp(26px,4vw,42px);font-weight:800;letter-spacing:-1.5px;line-height:1.25;}
+.declare-is em{font-style:normal;background:linear-gradient(135deg,#60A5FA 0%,#2563EB 60%,#818CF8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 
 /* FOOTER */
 footer{position:relative;z-index:1;border-top:0.5px solid var(--border);padding:48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;}
@@ -143,73 +226,175 @@ footer{position:relative;z-index:1;border-top:0.5px solid var(--border);padding:
     <img src="logo.png" alt="Trepiq">
     <span class="name">trep<span>iq</span></span>
   </a>
-  <div class="nav-badge">iOS · Coming Soon</div>
+  <div class="nav-badge">iOS · Beta Soon</div>
 </nav>
 
 <!-- HERO -->
 <div class="hero">
   <img src="logo.png" alt="Trepiq" class="hero-logo">
-  <div class="hero-tag">Interest Logbook</div>
-  <h1 class="hero-title">관심사의 항해를<br><em>기록</em>하는 로그북</h1>
+  <div class="hero-tag">Discovery Engine</div>
+  <h1 class="hero-title">검색은 <em>아는 것</em>을 찾고,<br>Trepiq은 <em>모르는 것</em>을 발견합니다</h1>
   <p class="hero-sub">
-    관심사는 변합니다. 하지만 우리는 기억하지 못합니다.<br>
-    Trepiq는 당신이 <strong>어떤 흐름을 따라왔는지</strong> 기록합니다.
+    세상이 주목하기 전에, 당신의 관심사에서 먼저.<br>
+    Trepiq은 지금 <strong>급상승하는 흐름</strong>을 가장 먼저 포착합니다.
   </p>
+  <p class="hero-sub-en">Search finds what you know. Trepiq discovers what you don't.</p>
   <div class="hero-cta">
-    <span class="btn-primary disabled">App Store 출시 예정</span>
+    <span class="btn-primary disabled">베타 모집 예정</span>
   </div>
+
+  <!-- Surge Engine 미리보기 -->
+  <div class="surge-demo">
+    <div class="surge-demo-head">
+      <span class="surge-demo-title">🔥 지금 급상승</span>
+      <span class="surge-demo-note">예시 화면</span>
+    </div>
+    <div class="surge-card">
+      <span class="surge-rank">1</span>
+      <div class="surge-body">
+        <div class="surge-kw">비트코인</div>
+        <div class="surge-reason">ETF 자금 유입 증가… 기관 투자 관심 급등</div>
+      </div>
+      <span class="surge-pct">+238%</span>
+    </div>
+    <div class="surge-card">
+      <span class="surge-rank">2</span>
+      <div class="surge-body">
+        <div class="surge-kw">AI 에이전트</div>
+        <div class="surge-reason">자율 업무 처리 모델 공개… 업계 반응 확산</div>
+      </div>
+      <span class="surge-pct">+190%</span>
+    </div>
+    <div class="surge-card">
+      <span class="surge-rank">3</span>
+      <div class="surge-body">
+        <div class="surge-kw">로봇 자동화</div>
+        <div class="surge-reason">물류 현장 도입 사례 보도 잇따라</div>
+      </div>
+      <span class="surge-pct">+155%</span>
+    </div>
+  </div>
+
   <div class="hero-scroll"><div class="hero-scroll-line"></div></div>
 </div>
 
-<!-- 1 · 문제 -->
+<!-- 01 · 왜 Trepiq인가 (검색 vs Discovery) -->
 <div class="full-border"></div>
-<section class="story reveal">
-  <div class="story-grid">
-    <div class="story-text">
-      <div class="story-step">01 · 문제</div>
-      <h2 class="story-title">작년에 무엇에<br><em>빠져 있었는지</em><br>기억나세요?</h2>
-      <p class="story-desc">
-        오늘 본 기사도, 지난달의 관심사도 — <strong>기록하지 않으면 사라집니다.</strong>
-        우리는 매일 무언가에 빠지지만, 그 흐름이 어디서 시작해 어디로 갔는지
-        돌아보지 못한 채 흘려보냅니다.
-      </p>
+<section class="vs reveal">
+  <div class="vs-label">01 · 왜 Trepiq인가</div>
+  <h2 class="vs-title">더 열심히 검색하지 마세요.<br><em>더 빨리 발견</em>하세요.</h2>
+  <div class="vs-row">
+    <div class="vs-col">
+      <div class="vs-col-tag">기존 검색</div>
+      <div class="vs-flow">
+        <div class="vs-node">내가 이미 아는 것을 입력</div>
+        <div class="vs-arrow">↓</div>
+        <div class="vs-node">검색</div>
+        <div class="vs-arrow">↓</div>
+        <div class="vs-node">아는 범위 안의 결과</div>
+      </div>
     </div>
-    <div class="story-phone-wrap">
-      <div class="phone"><img src="screenshots/screen01.png" alt="매일 뜨는 트렌드" loading="lazy"></div>
+    <div class="vs-col trepiq">
+      <div class="vs-col-tag">Trepiq</div>
+      <div class="vs-flow">
+        <div class="vs-node">데이터 수집</div>
+        <div class="vs-arrow">↓</div>
+        <div class="vs-node hl">급상승 감지</div>
+        <div class="vs-arrow">↓</div>
+        <div class="vs-node">이슈 클러스터링</div>
+        <div class="vs-arrow">↓</div>
+        <div class="vs-node hl">개인화 Discovery</div>
+      </div>
+    </div>
+  </div>
+  <p class="vs-msg">Don't Search Harder.<br><em>Discover Earlier.</em></p>
+</section>
+
+<!-- 02 · Trepiq Engine -->
+<div class="full-border"></div>
+<section class="engine reveal">
+  <div class="engine-head">
+    <div class="vs-label" style="justify-content:center">02 · Trepiq Engine</div>
+    <h2 class="entry-title">발견을 만드는<br>네 개의 엔진</h2>
+    <p class="entry-sub">저장은 누구나 합니다. Trepiq의 경쟁력은 <strong style="color:var(--text)">무엇을 발견하게 하느냐</strong>에 있습니다.</p>
+  </div>
+  <div class="engine-grid">
+    <div class="engine-card">
+      <span class="engine-icon">🔥</span>
+      <div class="engine-name">Surge Engine</div>
+      <p class="engine-desc">평소 대비 검색량이 급격히 오른 관심사를 감지합니다. 트렌드가 된 뒤가 아니라, 되는 순간을 포착합니다.</p>
+    </div>
+    <div class="engine-card">
+      <span class="engine-icon">🌊</span>
+      <div class="engine-name">Event Clustering <span class="soon">예정</span></div>
+      <p class="engine-desc">흩어진 수십 개의 기사를 하나의 사건으로 묶습니다. 정보의 나열이 아니라 흐름을 보여줍니다.</p>
+    </div>
+    <div class="engine-card">
+      <span class="engine-icon">🎯</span>
+      <div class="engine-name">Personal Discovery</div>
+      <p class="engine-desc">내 관심사 안에서 지금 뜨고 있는 것만 추려 보여줍니다. 세상 전체가 아니라 나의 세상에서.</p>
+    </div>
+    <div class="engine-card">
+      <span class="engine-icon">📈</span>
+      <div class="engine-name">Trend Intelligence</div>
+      <p class="engine-desc">단순히 무엇이 뜨는지가 아니라, 대표 기사를 모아 <strong style="color:var(--text)">왜 뜨는지</strong>까지 설명합니다.</p>
     </div>
   </div>
 </section>
 
-<!-- 2 · 해결 (트렌드 = 입구) -->
+<!-- 03 · 실제 사용 흐름 -->
+<div class="full-border"></div>
+<section class="story reveal">
+  <div class="story-grid">
+    <div class="story-text">
+      <div class="story-step">03 · 사용 흐름</div>
+      <h2 class="story-title">발견하고, 이해하고,<br><em>그 다음에</em> 저장합니다</h2>
+      <p class="story-desc">
+        Trepiq의 주인공은 저장이 아닙니다. <strong>발견과 이해가 먼저</strong>고,
+        저장은 그 결과로 남는 것입니다. 매일의 발견이 쌓이면, 당신의 관심사 프로필이 만들어집니다.
+      </p>
+    </div>
+    <div class="story-phone-wrap">
+      <div class="phone"><img src="screenshots/screen06.png" alt="지금 급상승 발견" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="flow reveal" style="padding-top:0;">
+  <div class="flow-steps">
+    <div class="flow-card"><div class="flow-num">1</div><div class="flow-name">발견</div><div class="flow-d">오늘 급상승<br>이슈 포착</div></div>
+    <div class="flow-card"><div class="flow-num">2</div><div class="flow-name">탐색</div><div class="flow-d">관련 기사로<br>맥락 이해</div></div>
+    <div class="flow-card"><div class="flow-num">3</div><div class="flow-name">저장</div><div class="flow-d">관심 정보<br>⚓ 정박</div></div>
+    <div class="flow-card"><div class="flow-num">4</div><div class="flow-name">프로필</div><div class="flow-d">관심사 흐름<br>자동 축적</div></div>
+  </div>
+  <p class="flow-note">※ 1~2가 핵심입니다. 저장(3)은 발견의 결과로 따라오는 부가 기능입니다.</p>
+</section>
+
+<!-- 04 · 왜 지금 필요한가 -->
+<div class="full-border"></div>
+<section class="why reveal">
+  <div class="vs-label" style="justify-content:center">04 · 왜 지금</div>
+  <h2 class="entry-title" style="margin-bottom:40px;">정보는 넘치는데,<br>무엇이 중요한지 모릅니다</h2>
+  <div class="why-stats">
+    <div class="why-stat"><div class="why-num">수천 개</div><div class="why-cap">매일 쏟아지는 기사</div></div>
+    <div class="why-stat"><div class="why-num">수백 개</div><div class="why-cap">매일 올라오는 영상</div></div>
+    <div class="why-stat"><div class="why-num">수십 개</div><div class="why-cap">매일 생기는 트렌드</div></div>
+  </div>
+  <p class="why-msg">문제는 정보 부족이 아닙니다.<br><em>무엇이 중요한지</em> 모른다는 것입니다.</p>
+  <p class="why-sub">Trepiq은 그 문제를 해결합니다. 넘치는 정보 속에서 지금 중요한 흐름만 골라냅니다.</p>
+</section>
+
+<!-- 05 · 발견이 쌓이면 (저장/지도/항해 — 하향 압축) -->
 <div class="full-border"></div>
 <section class="story reveal">
   <div class="story-grid reverse">
     <div class="story-text">
-      <div class="story-step">02 · 해결</div>
-      <h2 class="story-title">정박하면,<br><em>자동으로</em> 기록됩니다</h2>
+      <div class="story-step">05 · 발견이 쌓이면</div>
+      <h2 class="story-title">당신만의<br><em>관심사 지도</em>가<br>그려집니다</h2>
       <p class="story-desc">
-        매일 뜨는 트렌드 중 관심 가는 것에 <strong>⚓ 정박</strong>하세요.
-        감정 없는 데이터로 추린 진짜 이슈만 보여드리니, 정박할 가치가 있는 것만 남습니다.
-        한 번의 정박이 곧 당신의 기록이 됩니다.
-      </p>
-    </div>
-    <div class="story-phone-wrap">
-      <div class="phone"><img src="screenshots/screen02.png" alt="검색과 Trend Score" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 3 · 결과 -->
-<div class="full-border"></div>
-<section class="story reveal">
-  <div class="story-grid">
-    <div class="story-text">
-      <div class="story-step">03 · 결과</div>
-      <h2 class="story-title">당신만의<br><em>관심사 지도</em>가<br>만들어집니다</h2>
-      <p class="story-desc">
-        정박이 쌓이면 보관함에 나만의 관심 흐름이 그려집니다.
-        <strong>"나는 어떤 흐름을 항해해왔는가"</strong> — 흩어졌던 관심이
-        하나의 지도가 되어, 시간이 지날수록 선명해집니다.
+        발견하고 정박한 것들이 쌓이면, 보관함에 나만의 관심 흐름이 그려집니다.
+        <strong>"나는 어떤 흐름을 따라왔는가"</strong> — 한 흐름을 깊이 파는 심해 다이버인지,
+        넓게 항해하는 탐험가인지, 나도 몰랐던 나의 관심 성향까지 비춰줍니다.
       </p>
     </div>
     <div class="story-phone-wrap">
@@ -218,11 +403,9 @@ footer{position:relative;z-index:1;border-top:0.5px solid var(--border);padding:
   </div>
 </section>
 
-<!-- 4 · 성장 (등급) -->
-<div class="full-border"></div>
-<section class="journey-section reveal">
-  <div class="journey-step-label">04 · 성장</div>
-  <h2 class="journey-title">관심이 깊어질수록<br>항해도 성장합니다</h2>
+<!-- 성장 등급 (압축) -->
+<section class="journey-section reveal" style="padding-top:0;">
+  <h2 class="journey-title" style="font-size:clamp(20px,2.8vw,28px);">발견이 깊어질수록<br>항해도 성장합니다</h2>
   <div class="journey">
     <div class="journey-card"><span class="journey-emoji">🏖️</span><div class="journey-lv">LV.1</div><div class="journey-name">비치워커</div></div>
     <div class="journey-card"><span class="journey-emoji">🏊</span><div class="journey-lv">LV.2</div><div class="journey-name">패들러</div></div>
@@ -233,38 +416,18 @@ footer{position:relative;z-index:1;border-top:0.5px solid var(--border);padding:
     <div class="journey-card"><span class="journey-emoji">🚤</span><div class="journey-lv">LV.7</div><div class="journey-name">웨이브<br>헌터</div></div>
     <div class="journey-card"><span class="journey-emoji">🌀</span><div class="journey-lv">LV.8</div><div class="journey-name">웨이브<br>마스터</div></div>
   </div>
-  <p class="journey-note">※ 랭킹·경쟁이 아닙니다. 오직 내 기록만으로 차오르는, 나의 항해 단계입니다.</p>
+  <p class="journey-note">※ 랭킹·경쟁이 아닙니다. 오직 내 발견 기록만으로 차오르는, 나의 항해 단계입니다.</p>
 </section>
 
-<!-- 5 · 자기발견 -->
-<div class="full-border"></div>
-<section class="story reveal">
-  <div class="story-grid reverse">
-    <div class="story-text">
-      <div class="story-step">05 · 자기발견</div>
-      <h2 class="story-title">당신은 어떤<br><em>항해자</em>인가요?</h2>
-      <p class="story-desc">
-        기록이 쌓이면 Trepiq가 당신의 항해 성향을 비춰줍니다.
-        한 흐름을 깊이 파는 <strong>심해 다이버</strong>, 넓게 항해하는
-        <strong>너른 바다 탐험가</strong>, 흐름을 엮는 <strong>흐름 큐레이터</strong> —
-        나도 몰랐던 나의 관심 지도를 발견하세요.
-      </p>
-    </div>
-    <div class="story-phone-wrap">
-      <div class="phone"><img src="screenshots/screen05.png" alt="항해 분석과 관심사 DNA" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 트렌드 입구 (보조 — 감정 없는 데이터) -->
+<!-- How it works — 감정 없는 데이터 -->
 <div class="full-border"></div>
 <section class="entry reveal">
   <div class="entry-head">
     <div class="entry-label">How it works</div>
-    <h2 class="entry-title">기록의 시작은<br>감정 없는 데이터입니다</h2>
+    <h2 class="entry-title">발견의 시작은<br>감정 없는 데이터입니다</h2>
     <p class="entry-sub">
       커뮤니티의 분노·환호·공포를 걷어낸 행동 데이터만으로
-      지금 진짜 뜨는 흐름을 추립니다. 정박할 가치가 있는 것만 남깁니다.
+      지금 진짜 뜨는 흐름을 추립니다. 발견할 가치가 있는 것만 남깁니다.
     </p>
   </div>
   <div class="entry-grid">
@@ -290,18 +453,30 @@ footer{position:relative;z-index:1;border-top:0.5px solid var(--border);padding:
   </p>
 </section>
 
+<!-- 철학 (social proof 대체) -->
+<div class="full-border"></div>
+<section class="philo reveal">
+  <div class="vs-label" style="justify-content:center">Philosophy</div>
+  <h2 class="entry-title" style="margin-bottom:28px;">호기심 많은 사람들을 위해</h2>
+  <div class="philo-tags">
+    <span class="philo-tag">Built for <span>curious minds</span></span>
+    <span class="philo-tag">Designed for <span>trend hunters</span></span>
+    <span class="philo-tag">Obsessed with <span>discovery</span></span>
+  </div>
+</section>
+
 <!-- 수익 구조 -->
 <div class="full-border"></div>
 <section class="pricing reveal">
   <div class="entry-head">
     <div class="entry-label" style="justify-content:center">Pricing</div>
-    <h2 class="entry-title">기록은 무료,<br>해석은 선택입니다</h2>
+    <h2 class="entry-title">발견은 무료,<br>더 깊은 해석은 선택입니다</h2>
   </div>
   <div class="pricing-row">
     <div class="price-card">
       <div class="price-tier">Free</div>
-      <div class="price-head">기록하기</div>
-      <p class="price-desc">트렌드 탐색, 정박·메모, 관심사 지도, 항해 등급 — 기록에 필요한 모든 것은 무료입니다.</p>
+      <div class="price-head">발견하기</div>
+      <p class="price-desc">급상승 발견, 개인화 피드, 정박·관심사 지도, 항해 등급 — 발견에 필요한 모든 것은 무료입니다.</p>
     </div>
     <div class="price-card pro">
       <div class="price-tier">Pro <span class="soon">예정</span></div>
@@ -311,16 +486,18 @@ footer{position:relative;z-index:1;border-top:0.5px solid var(--border);padding:
   </div>
 </section>
 
-<!-- 6 · CTA -->
+<!-- 최종 선언 -->
 <div class="full-border"></div>
-<section class="story reveal" style="text-align:center;padding:100px 48px;display:block;">
-  <div class="story-step" style="justify-content:center">06 · 시작</div>
-  <h2 class="story-title" style="margin-bottom:16px">지금, 당신의<br>관심사를 <em>기록</em>해보세요</h2>
-  <p class="story-desc" style="max-width:480px;margin:0 auto 36px;">
-    Trepiq는 곧 iOS App Store에서 만날 수 있습니다.<br>
-    가장 먼저 항해를 시작하세요.
+<section class="declare reveal">
+  <p class="declare-not">
+    Trepiq은 <s>지식 저장소</s>가 아닙니다.<br>
+    Trepiq은 <s>뉴스 앱</s>이 아닙니다.<br>
+    Trepiq은 <s>검색 엔진</s>이 아닙니다.
   </p>
-  <span class="btn-primary disabled" style="display:inline-block;">App Store 출시 예정</span>
+  <h2 class="declare-is">Trepiq은 관심사의 변화를<br>발견하는 <em>Discovery Engine</em>입니다.</h2>
+  <div class="hero-cta" style="justify-content:center;margin-top:44px;">
+    <span class="btn-primary disabled" style="display:inline-block;">베타 모집 예정</span>
+  </div>
 </section>
 
 <!-- FOOTER -->
@@ -330,7 +507,7 @@ footer{position:relative;z-index:1;border-top:0.5px solid var(--border);padding:
     <span class="name">trep<span>iq</span></span>
   </a>
   <div class="footer-meta">
-    관심사의 항해를 기록하는 로그북 · iOS<br>
+    관심사 기반 Discovery Engine · iOS<br>
     © 2026 Trepiq · Seoul, South Korea<br>
     <a href="privacy.html">개인정보처리방침</a>
   </div>
